@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>leonardo_da_vinci • Instagram</title>
+<link rel="preconnect" href="https://commons.wikimedia.org">
+<link rel="preconnect" href="https://upload.wikimedia.org">
+<style>
+:root{--ink:#262626;--muted:#737373;--line:#dbdbdb;--blue:#0095f6;--soft:#efefef;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{height:60px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.top-inner{max-width:975px;height:100%;padding:0 18px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
+.brand{font: bold 28px/1 Georgia,serif;letter-spacing:-1.7px;width:max-content}
+.searchbox{justify-self:center;width:268px;height:36px;border-radius:8px;background:#efefef;display:flex;align-items:center;gap:9px;padding:0 13px;color:#8e8e8e}
+.searchbox input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink)}
+.nav{justify-self:end;display:flex;align-items:center;gap:21px}
+.icon-btn{border:0;background:none;padding:0;width:25px;height:27px;color:var(--ink);display:grid;place-items:center}
+.icon-btn svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mini-avatar{width:25px;height:25px;border-radius:50%;object-fit:cover;border:1px solid #ddd}
+main{max-width:935px;margin:30px auto 0;padding:0 18px}
+.profile{display:grid;grid-template-columns: minmax(190px,290px) 1fr;gap:38px;min-height:190px}
+.avatar-column{display:flex;justify-content:center;align-items:flex-start}
+.avatar-ring{width:150px;height:150px;padding:4px;border:1px solid #d6d6d6;border-radius:50%;background:#fff}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#eee}
+.profile-info{min-width:0}
+.profile-top{display:flex;align-items:center;gap:14px;margin:0 0 19px}
+.username{font-size:20px;font-weight:400;margin:0;letter-spacing:.1px}
+.verified{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;background:#3897f0;color:white;font-size:12px;font-weight:700;vertical-align:2px;margin-left:4px}
+.more{font-size:24px;line-height:1;margin-left:4px;border:0;background:none;padding:0 5px}
+.stats{display:flex;gap:38px;margin:0 0 18px;font-size:16px}
+.stats strong{font-weight:600}
+.display-name{font-weight:600;margin-bottom:2px}
+.bio{font-size:14px;line-height:1.55}
+.bio .link{color:#00376b}
+.profile-actions{display:flex;gap:8px;margin-top:14px}
+.btn{height:32px;padding:0 20px;border:0;border-radius:8px;background:var(--blue);color:white;font-weight:600;font-size:14px}
+.btn.following{background:var(--soft);color:var(--ink)}
+.btn.message{background:var(--soft);color:var(--ink)}
+.btn.more-action{padding:0 11px;background:var(--soft);color:var(--ink)}
+.highlights{display:flex;gap:31px;padding:28px 0 31px;border-bottom:1px solid var(--line)}
+.story{width:88px;flex:0 0 88px;text-align:center;border:0;background:none;color:var(--ink);padding:0}
+.story-ring{display:block;width:78px;height:78px;padding:3px;border:1px solid #c7c7c7;border-radius:50%;margin:0 auto 7px}
+.story img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#eee}
+.story span:last-child{font-size:12px;font-weight:600}
+.tabs{height:53px;display:flex;justify-content:center;gap:70px;border-bottom:1px solid var(--line)}
+.tab{height:53px;min-width:55px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-top:1px solid transparent;background:none;color:#8e8e8e;font-size:11px;font-weight:600;letter-spacing:1px}
+.tab.active{border-top-color:#262626;color:#262626}
+.tab svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.post{position:relative;aspect-ratio:1/1;overflow:hidden;background:#f1eee8;border:0;padding:0}
+.post>img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .2s,transform .25s}
+.post:hover>img{filter:brightness(.72);transform:scale(1.025)}
+.post-hover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px;color:#fff;font-weight:700;font-size:16px;opacity:0;transition:opacity .2s}
+.post:hover .post-hover{opacity:1}
+.post-hover span{display:flex;align-items:center;gap:7px}
+.post-hover svg{width:20px;height:20px;fill:white;stroke:white}
+.post-badge{position:absolute;right:10px;top:10px;color:white;filter:drop-shadow(0 1px 2px #333)}
+.post-badge svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.empty-grid{grid-column:1/-1;padding:50px 15px;text-align:center;color:var(--muted)}
+footer{text-align:center;padding:32px 0 45px;color:#a8a8a8;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-backdrop.open{display:flex}
+.modal{position:relative;background:white;width:min(900px,96vw);max-height:90vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);overflow:hidden}
+.modal-image{background:#111;display:grid;place-items:center;min-height:420px}
+.modal-image img{max-width:100%;max-height:90vh;object-fit:contain}
+.modal-side{display:flex;flex-direction:column;min-width:0}
+.modal-head{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 15px;gap:10px;font-weight:600}
+.modal-head img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.modal-caption{padding:17px 16px;line-height:1.5;overflow:auto;flex:1}
+.modal-caption strong{margin-right:5px}
+.modal-tags{color:#00376b;margin-top:8px}
+.modal-controls{border-top:1px solid var(--line);padding:12px 15px}
+.modal-icons{display:flex;gap:15px;margin-bottom:8px}
+.modal-icons button{border:0;background:none;padding:0}
+.modal-icons svg{width:25px;height:25px;fill:none;stroke:#262626;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.modal-icons button.liked svg{fill:#ed4956;stroke:#ed4956}
+.likes{font-weight:600;font-size:14px}
+.modal-date{color:#8e8e8e;font-size:10px;text-transform:uppercase;margin-top:5px;letter-spacing:.3px}
+.close{position:absolute;right:-42px;top:0;border:0;background:none;color:#fff;font-size:34px;line-height:1}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#262626;color:#fff;padding:10px 16px;border-radius:8px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(max-width:700px){
+ .top-inner{grid-template-columns:1fr auto;padding:0 15px}.searchbox{display:none}.nav{gap:15px}
+ main{padding:0;margin-top:20px}.profile{grid-template-columns:100px 1fr;gap:12px;padding:0 14px;min-height:0}
+ .avatar-ring{width:86px;height:86px}.profile-top{gap:8px;margin-bottom:13px;flex-wrap:wrap}.username{font-size:17px}.more{font-size:21px}
+ .stats{justify-content:space-between;gap:8px;font-size:13px;margin-bottom:12px}.bio{font-size:12px;line-height:1.45}
+ .profile-actions{margin-top:10px}.btn{height:30px;flex:1;padding:0 7px;font-size:12px}.btn.more-action{flex:0 0 34px}
+ .highlights{padding:23px 12px 20px;gap:16px;overflow:hidden}.story{width:68px;flex-basis:68px}.story-ring{width:64px;height:64px}
+ .tabs{gap:55px}.posts{gap:2px}.post-hover{font-size:12px;gap:10px}
+ .modal-backdrop{padding:0}.modal{width:100%;height:100%;max-height:100%;display:flex;flex-direction:column;overflow:auto}
+ .modal-image{min-height:0;height:52vh}.modal-image img{max-height:52vh}.modal-side{min-height:0;flex:1}
+ .modal-caption{min-height:70px}.close{right:12px;top:7px;z-index:3;text-shadow:0 1px 4px #000}
+}
+@media(max-width:380px){.profile{grid-template-columns:82px 1fr;gap:8px}.avatar-ring{width:76px;height:76px}.stats{font-size:11px}.bio{font-size:11px}.story{width:62px;flex-basis:62px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <a class="brand" href="#" aria-label="Instagram">Instagram</a>
+  <label class="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="Пошук" aria-label="Пошук"></label>
+  <nav class="nav" aria-label="Навігація">
+   <button class="icon-btn" title="Головна"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+   <button class="icon-btn" title="Повідомлення"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+   <button class="icon-btn" title="Сповіщення"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></button>
+   <button class="icon-btn" title="Профіль"><img class="mini-avatar" src="https://commons.wikimedia.org/wiki/Special:FilePath/L.D.V..jpg?width=100" alt="Профіль"></button>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="profile">
+ <div class="avatar-column"><div class="avatar-ring"><img class="avatar" src="https://commons.wikimedia.org/wiki/Special:FilePath/L.D.V..jpg?width=300" alt="Портрет Леонардо да Вінчі" fetchpriority="high"></div></div>
+ <div class="profile-info">
+  <div class="profile-top"><h1 class="username">leonardo_da_vinci <span class="verified">✓</span></h1><button class="more" aria-label="Інші параметри">···</button></div>
+  <div class="stats"><span><strong>312</strong> дописи</span><span><strong>7,4 млн</strong> читачів</span><span><strong>0</strong> стежить</span></div>
+  <div class="display-name">Леонардо да Вінчі</div>
+  <div class="bio">Художник, винахідник і дослідник.<br>Вивчаю природу, людину та навколишній світ.<br>Митець епохи Відродження<br><span class="link">#Ренесанс #Мистецтво #Наука</span></div>
+  <div class="profile-actions"><button class="btn" id="follow">Стежити</button><button class="btn message" id="message">Повідомлення</button><button class="btn more-action" id="moreAction" aria-label="Додати друга">＋</button></div>
+ </div>
+</section>
+<section class="highlights" aria-label="Актуальне">
+ <button class="story" data-story="Винаходи"><span class="story-ring"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Vitruvian_Man_by_Leonardo_da_Vinci.jpg?width=180" alt=""></span><span>Винаходи</span></button>
+ <button class="story" data-story="Картини"><span class="story-ring"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg?width=180" alt=""></span><span>Картини</span></button>
+ <button class="story" data-story="Творчість"><span class="story-ring"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?width=180" alt=""></span><span>Творчість</span></button>
+</section>
+<div class="tabs" role="tablist">
+ <button class="tab active" data-tab="posts"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><rect x="15" y="15" width="6" height="6"/></svg></button>
+ <button class="tab" data-tab="reels" aria-label="Reels"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4z"/></svg></button>
+ <button class="tab" data-tab="tagged" aria-label="Позначки"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6 20c1-3 3-4 6-4s5 1 6 4"/></svg></button>
+</div>
+<section class="posts" id="posts">
+ <button class="post" data-index="0" aria-label="Відкрити пост Мона Ліза">
+  <img loading="eager" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg?width=900" alt="Мона Ліза">
+  <span class="post-hover"><span>♥ 128 тис.</span><span>● 4 205</span></span><span class="post-badge"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+ </button>
+ <button class="post" data-index="1" aria-label="Відкрити пост Таємна вечеря">
+  <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?width=1000" alt="Таємна вечеря">
+  <span class="post-hover"><span>♥ 96 тис.</span><span>● 2 810</span></span><span class="post-badge"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+ </button>
+ <button class="post" data-index="2" aria-label="Відкрити пост Вітрувіанська людина">
+  <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Vitruvian_Man_by_Leonardo_da_Vinci.jpg?width=900" alt="Вітрувіанська людина">
+  <span class="post-hover"><span>♥ 84 тис.</span><span>● 1 972</span></span><span class="post-badge"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+ </button>
+</section>
+<footer>Проєкт «Мистецький Instagram» · Епоха Відродження</footer>
+</main>
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+ <div class="modal" role="dialog" aria-modal="true" aria-label="Публікація">
+  <button class="close" id="close" aria-label="Закрити">×</button>
+  <div class="modal-image"><img id="modalImg" alt=""></div>
+  <div class="modal-side">
+   <div class="modal-head"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/L.D.V..jpg?width=100" alt=""><span>leonardo_da_vinci <span class="verified">✓</span></span></div>
+   <div class="modal-caption"><strong>leonardo_da_vinci</strong><span id="caption"></span><div class="modal-tags" id="tags"></div></div>
+   <div class="modal-controls"><div class="modal-icons">
+    <button id="like" aria-label="Подобається"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></button>
+    <button id="comment" aria-label="Коментарі"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></button>
+    <button id="save" aria-label="Зберегти"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+   </div><div class="likes" id="likes">128 000 вподобань</div><div class="modal-date">ПУБЛІКАЦІЯ · ЕПОХА ВІДРОДЖЕННЯ</div></div>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const data=[
+ {title:"Мона Ліза",file:"https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg?width=1400",text:"Цей портрет я створював протягом кількох років. Мені було важливо передати живий погляд, тонкі переходи світла й тіні та загадкову усмішку.",tags:"#МонаЛіза #Живопис #Ренесанс",likes:128000},
+ {title:"Таємна вечеря",file:"https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?width=1600",text:"У цій роботі я зобразив момент, коли Христос повідомляє учням про зраду. Я прагнув показати різні емоції та реакції кожного з апостолів.",tags:"#ТаємнаВечеря #Мистецтво #Ренесанс",likes:96000},
+ {title:"Вітрувіанська людина",file:"https://commons.wikimedia.org/wiki/Special:FilePath/Vitruvian_Man_by_Leonardo_da_Vinci.jpg?width=1400",text:"Я досліджував пропорції людського тіла та поєднання мистецтва з математикою. Для мене природа й наука нерозривно пов’язані.",tags:"#ВітрувіанськаЛюдина #Наука #Відродження",likes:84000}
+];
+const modal=document.getElementById('modal'),modalImg=document.getElementById('modalImg'),caption=document.getElementById('caption'),tags=document.getElementById('tags'),likes=document.getElementById('likes'),likeBtn=document.getElementById('like'),saveBtn=document.getElementById('save'),toast=document.getElementById('toast');
+let current=0,liked=false,saved=false;
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(notify.t);notify.t=setTimeout(()=>toast.classList.remove('show'),1800)}
+function openPost(i){current=i;const p=data[i];modalImg.src=p.file;modalImg.alt=p.title;caption.textContent=p.text;tags.textContent=p.tags;likes.textContent=p.likes.toLocaleString('uk-UA')+' вподобань';liked=false;saved=false;likeBtn.classList.remove('liked');saveBtn.style.color='';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closePost(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.querySelectorAll('.post').forEach(el=>el.addEventListener('click',()=>openPost(Number(el.dataset.index))));
+document.getElementById('close').addEventListener('click',closePost);
+modal.addEventListener('click',e=>{if(e.target===modal)closePost()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePost()});
+likeBtn.addEventListener('click',()=>{liked=!liked;likeBtn.classList.toggle('liked',liked);likes.textContent=(data[current].likes+(liked?1:0)).toLocaleString('uk-UA')+' вподобань'});
+saveBtn.addEventListener('click',()=>{saved=!saved;saveBtn.style.color=saved?'#0095f6':'';notify(saved?'Публікацію збережено':'Публікацію видалено зі збережених')});
+document.getElementById('comment').addEventListener('click',()=>notify('Коментарі до навчального макета вимкнено'));
+document.getElementById('follow').addEventListener('click',e=>{const b=e.currentTarget;const on=b.textContent==='Стежити';b.textContent=on?'Ви стежите':'Стежити';b.classList.toggle('following',on)});
+document.getElementById('message').addEventListener('click',()=>notify('Це навчальний макет профілю'));
+document.getElementById('moreAction').addEventListener('click',()=>notify('Запит на підписку недоступний у макеті'));
+document.querySelectorAll('.story').forEach(s=>s.addEventListener('click',()=>notify('Актуальне: '+s.dataset.story)));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');if(t.dataset.tab!=='posts'){document.getElementById('posts').innerHTML='<div class="empty-grid">Поки що немає публікацій у цьому розділі.</div>'}else location.reload()}));
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())notify('Пошук: '+e.target.value.trim())});
+</script>
+</body>
+</html>
