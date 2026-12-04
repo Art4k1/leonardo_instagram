@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo da Vinci • Instagram</title>
+<style>
+:root{--bg:#fafafa;--text:#262626;--muted:#737373;--line:#dbdbdb;--blue:#0095f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.topbar{height:62px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-inner{max-width:975px;height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:-1.5px}
+.search{width:215px;background:#efefef;border:0;border-radius:8px;padding:10px 14px;font-size:14px}
+.nav{display:flex;gap:22px;align-items:center}.nav svg{width:25px;height:25px;stroke:#222;fill:none;stroke-width:1.8}
+main{max-width:935px;margin:30px auto 0;padding:0 22px}
+.profile{display:grid;grid-template-columns:290px 1fr;gap:40px;min-height:190px}
+.avatar-wrap{display:flex;justify-content:center;align-items:flex-start}
+.avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:1px solid #ddd;padding:4px;background:white}
+.profile-info{min-width:0}
+.heading{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:20px;font-weight:400}
+.verified{width:19px;height:19px;background:#3897f0;color:#fff;border-radius:50%;font-size:13px;display:inline-grid;place-items:center;font-weight:bold}
+.stats{display:flex;gap:40px;margin-bottom:20px;font-size:16px}.stats b{font-weight:600}
+.name{font-weight:600;margin-bottom:5px}.bio{font-size:14px;line-height:1.55}.hashtags{color:#00376b}
+.actions{display:flex;gap:8px;margin-top:16px}.btn{border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;padding:8px 22px;font-size:14px}.btn.secondary{background:#efefef;color:#262626}
+.highlights{display:flex;gap:30px;padding:35px 0 32px;border-bottom:1px solid var(--line)}
+.highlight{text-align:center;font-size:12px}.highlight img{width:78px;height:78px;object-fit:cover;border-radius:50%;padding:3px;border:1px solid #c7c7c7;background:#fff;display:block;margin:0 auto 8px}
+.tabs{height:53px;display:flex;justify-content:center;gap:70px;border-bottom:1px solid var(--line)}
+.tab{height:53px;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.tab.active{border-top:1px solid #262626;color:#262626}
+.tab svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.post{position:relative;aspect-ratio:1/1;overflow:hidden;background:#eee}
+.post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.post:hover img{transform:scale(1.035)}
+.overlay{position:absolute;inset:0;background:#0007;color:white;display:flex;align-items:center;justify-content:center;gap:24px;opacity:0;transition:.2s;font-weight:600}
+.post:hover .overlay{opacity:1}
+.caption{padding:18px 0 35px;font-size:14px;line-height:1.5}.caption b{font-weight:600}.caption .tags{color:#00376b}
+footer{text-align:center;color:#999;font-size:12px;padding:20px 0 40px}
+@media(max-width:650px){
+ .top-inner{padding:0 14px}.search{display:none}.logo{font-size:25px}.nav{gap:15px}
+ main{margin-top:22px;padding:0 0}.profile{grid-template-columns:105px 1fr;gap:12px;padding:0 14px;min-height:0}
+ .avatar{width:86px;height:86px}.heading{font-size:17px;margin-bottom:15px}.stats{gap:17px;font-size:13px;margin-bottom:13px}
+ .bio{font-size:12px}.actions{margin-top:12px}.btn{flex:1;padding:7px 8px;font-size:12px}
+ .highlights{padding:25px 14px 22px;gap:22px}.highlight img{width:64px;height:64px}
+ .tabs{gap:55px}.posts{gap:2px}.caption{padding:12px 10px 24px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <div class="logo">Instagram</div>
+  <input class="search" placeholder="Пошук" aria-label="Пошук">
+  <div class="nav" aria-label="Навігація">
+   <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M9 21v-7h6v7"/></svg>
+   <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+   <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="profile">
+  <div class="avatar-wrap">
+   <img class="avatar" src="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_self.jpg" alt="Портрет Леонардо да Вінчі">
+  </div>
+  <div class="profile-info">
+   <h1 class="heading">leonardo_da_vinci <span class="verified">✓</span></h1>
+   <div class="stats"><span><b>312</b> дописи</span><span><b>7,4 млн</b> читачів</span><span><b>0</b> стежить</span></div>
+   <div class="name">Леонардо да Вінчі</div>
+   <div class="bio">Художник, винахідник і дослідник.<br>Вивчаю природу, людину та навколишній світ.<br>Митець епохи Відродження<br><span class="hashtags">#Ренесанс #Мистецтво #Наука</span></div>
+   <div class="actions"><button class="btn">Стежити</button><button class="btn secondary">Повідомлення</button></div>
+  </div>
+ </section>
+ <section class="highlights">
+  <div class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vitruvian.jpg" alt=""><span>Винаходи</span></div>
+  <div class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_Ginevra_de%27_Benci_-_Google_Art_Project.jpg" alt=""><span>Картини</span></div>
+  <div class="highlight"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg" alt=""><span>Творчість</span></div>
+ </section>
+ <div class="tabs">
+  <div class="tab active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><rect x="15" y="15" width="6" height="6"/></svg> Публікації</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4z"/></svg> Reels</div>
+  <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6 20c1-3 3-4 6-4s5 1 6 4"/></svg> Позначки</div>
+ </div>
+ <section class="posts">
+  <article class="post"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg" alt="Мона Ліза"><div class="overlay">♥ 128 тис.　● 4 205</div></article>
+  <article class="post"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg" alt="Таємна вечеря"><div class="overlay">♥ 96 тис.　● 2 810</div></article>
+  <article class="post"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vitruvian.jpg" alt="Вітрувіанська людина"><div class="overlay">♥ 84 тис.　● 1 972</div></article>
+ </section>
+ <section class="caption">
+  <p><b>leonardo_da_vinci</b> «Мона Ліза» — портрет, над яким я працював багато років. Мене захоплює загадкова усмішка та гра світла.</p>
+  <p class="tags">#МонаЛіза #Живопис #Відродження</p>
+  <p><b>leonardo_da_vinci</b> У «Таємній вечері» я прагнув передати емоції кожного учасника цієї важливої події.</p>
+  <p class="tags">#ТаємнаВечеря #Фреска #Ренесанс</p>
+  <p><b>leonardo_da_vinci</b> «Вітрувіанська людина» показує моє прагнення зрозуміти гармонію пропорцій людського тіла.</p>
+  <p class="tags">#ВітрувіанськаЛюдина #Наука #Мистецтво</p>
+ </section>
+ <footer>Проєкт «Мистецький Instagram» • Епоха Відродження</footer>
+</main>
+</body>
+</html>
